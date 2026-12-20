@@ -10,6 +10,9 @@ const service = fs.readFileSync(path.join(__dirname, "../qml/Service.qml"), "utf
 assert.match(settings, /mkdir\.signal\(15\)/)
 assert.match(settings, /root\.dirFailed = !root\.dirReady/)
 assert.match(service, /opaqueProc\.signal\(15\)/)
+// the bar is made opaque directly: its own toggle would stop at glassy
+assert.match(service, /"omarchy-bar", "background", "opaque"\]/)
+assert.doesNotMatch(service, /toggleBarTransparency/)
 assert.doesNotMatch(settings + service, /\.(?:kill)\(\)/)
 
 const pidFile = path.join(os.tmpdir(), `baroque-timeout-${process.pid}`)
