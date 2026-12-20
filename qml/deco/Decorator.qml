@@ -538,6 +538,12 @@ Item {
         // nothing that looks like the stock bar: leave it alone
         if (found.slots.length === 0) { reportLost(found); deco.cache = null; restore(); setState("lost"); return }
 
+        // the window the slots carry is the bar's own PanelWindow; Window.window can be the
+        // proxied QQuickWindow, whose size the layer surface doesn't follow (4.6.1)
+        try {
+            const sw = found.slots[0] && found.slots[0].window
+            if (sw && typeof sw.surfaceThickness === "number" && deco.win !== sw) deco.win = sw
+        } catch (e) { }
         applyWindow(found)
         if (!deco.drawing) deco.drawing = layerComponent.createObject(deco.content, { z: -1000 })
         setState("ok")

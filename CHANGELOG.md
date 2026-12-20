@@ -4,6 +4,13 @@ All notable changes to Baroque. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- On Omarchy 4.6.1 the bar window stayed at the bar's own thickness, so floating shapes
+  were cut off along their outer edge. The window now grows to the shapes.
+
 ## [1.1.7] - 2026-12-20
 
 ### Fixed
