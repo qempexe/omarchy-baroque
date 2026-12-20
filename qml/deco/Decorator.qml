@@ -23,6 +23,10 @@ import "../js/parts/Lines.js" as Lines
 // the window is left as it is: the strip's background is hidden, the shapes are drawn along
 // the same edge in the window's clear rest, the strip moves to the middle of them, and the
 // reserved zone grows to what the shapes need.
+//
+// From Omarchy 4.6 the bar window is only as thick as the bar again, with the same strip
+// filling it. There the strip is taken the same way, and the window grows to the
+// thickness the shapes need, then goes back to the bar's own thickness.
 Item {
     id: deco
 
@@ -140,15 +144,20 @@ Item {
         }
         return last
     }
+    property bool thinStrip: false      // 4.6: the strip fills a window as thick as the bar
     function findStrip(found) {
-        if (!deco.content || !spansScreen()) return null
+        if (!deco.content) return null
+        const spans = spansScreen()
         const starts = [deco.anchorItem, found.slots[0], found.sections[0], found.lists[0]]
         for (let i = 0; i < starts.length; i++) {
             const st = starts[i] ? stripFrom(starts[i]) : null
             // a strip runs the whole length of its window
             const len = deco.vertical ? st && st.height : st && st.width
             const full = deco.vertical ? deco.content.height : deco.content.width
-            if (st && st !== deco.anchorItem && len >= full * 0.9) return st
+            if (!st || st === deco.anchorItem || !(len >= full * 0.9)) continue
+            if (spans) { deco.thinStrip = false; return st }
+            // a window as thick as the bar: a strip only if it draws the bar's background
+            if (findStripBg(st)) { deco.thinStrip = true; return st }
         }
         return null
     }
@@ -256,8 +265,11 @@ Item {
         // a hidden bar parks itself one bar size past the edge: keep the window
         // that size then, so no strip of it is left on screen
         const thick = deco.barHidden ? deco.barSize : Shapes.thicknessFor(deco.barSize, deco.cfg) + deco.floatGap
-        if (deco.strip) applyStrip(found, thick)
-        else {
+        if (deco.strip) {
+            // 4.6: the window grows to the shapes, the strip then sits in it as on 4.5
+            if (deco.thinStrip) setIfDifferent(w, deco.vertical ? "implicitWidth" : "implicitHeight", thick)
+            applyStrip(found, thick)
+        } else {
             try { if (w.color.a !== 0) w.color = "transparent" } catch (e) { }
             if (deco.vertical) setIfDifferent(w, "implicitWidth", thick)
             else setIfDifferent(w, "implicitHeight", thick)
@@ -313,7 +325,18 @@ Item {
                 if (vert) st.x = Qt.binding(() => pos === "right" && st.parent ? st.parent.width - st.width : 0)
                 else st.y = Qt.binding(() => pos === "bottom" && st.parent ? st.parent.height - st.height : 0)
             } catch (e) { }
-            try { if (w) w.exclusiveZone = Qt.binding(() => vert ? st.width : st.height) } catch (e2) { }
+            // 4.6: the window and its reserved zone follow the bar's surface again
+            const own = w && deco.thinStrip && typeof w.surfaceThickness === "number"
+            try {
+                if (own) w.exclusiveZone = Qt.binding(() => w.surfaceThickness)
+                else if (w) w.exclusiveZone = Qt.binding(() => vert ? st.width : st.height)
+            } catch (e2) { }
+            if (w && deco.thinStrip) {
+                try {
+                    if (vert) w.implicitWidth = Qt.binding(() => own ? w.surfaceThickness : st.width)
+                    else w.implicitHeight = Qt.binding(() => own ? w.surfaceThickness : st.height)
+                } catch (e3) { }
+            }
         }
     }
 
@@ -458,6 +481,12 @@ Item {
             deco.poked = false
             deco.refresh()
         })
+    }
+    // 4.6: the window takes its new thickness a moment later; place the strip in it then
+    Connections {
+        target: deco.thinStrip ? deco.content : null
+        function onWidthChanged() { deco.poke() }
+        function onHeightChanged() { deco.poke() }
     }
     function watch(found) {
         unwatch()
