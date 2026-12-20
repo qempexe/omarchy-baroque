@@ -150,7 +150,16 @@ Item {
         const spans = spansScreen()
         const starts = [deco.anchorItem, found.slots[0], found.sections[0], found.lists[0]]
         for (let i = 0; i < starts.length; i++) {
-            const st = starts[i] ? stripFrom(starts[i]) : null
+            let st = starts[i] ? stripFrom(starts[i]) : null
+            // 4.6.1: the climb can stop at the window's content item, one level above the
+            // strip; then the strip is the full-size child that draws the bar's background
+            if (st && !spans && !findStripBg(st)) {
+                const kids = st.children || []
+                for (let k = 0; k < kids.length; k++) {
+                    const kid = kids[k]
+                    if (kid && kid.width >= st.width - 1 && kid.height >= st.height - 1 && findStripBg(kid)) { st = kid; break }
+                }
+            }
             // a strip runs the whole length of its window
             const len = deco.vertical ? st && st.height : st && st.width
             const full = deco.vertical ? deco.content.height : deco.content.width

@@ -4,6 +4,14 @@ All notable changes to Baroque. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- On Omarchy 4.6.1 the stock bar's background showed behind the shapes again, as a solid
+  strip on an opaque bar and a blurred one on a glassy bar. The strip is found again and its
+  background hidden.
+
 ## [1.1.7] - 2026-12-20
 
 ### Fixed
