@@ -4,13 +4,15 @@ All notable changes to Baroque. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [1.1.5] - 2026-11-10
+## [1.1.7] - 2026-12-20
 
 ### Fixed
 
-- Directory setup and the stock bar transparency helper now have deadlines. Settings
-  only treat the state folder as ready after successful setup, and a stuck transparency
-  request no longer blocks later requests.
+- Works with Omarchy 4.6, where the bar window is as thick as the bar again: the shapes
+  show on an opaque bar instead of behind its background (#3), and floating shapes and
+  "Float off the edge" keep their gap from the screen edge (#2).
+- "Make the bar opaque" now makes it opaque. The stock bar's own toggle steps through
+  clear, glassy and opaque, so from clear it only reached glassy.
 
 ## [1.1.6] - 2026-11-10
 
@@ -18,6 +20,14 @@ All notable changes to Baroque. The format follows
 
 - Timed out helpers now terminate through Quickshell's supported process signal API,
   including their child processes.
+
+## [1.1.5] - 2026-11-10
+
+### Fixed
+
+- Directory setup and the stock bar transparency helper now have deadlines. Settings
+  only treat the state folder as ready after successful setup, and a stuck transparency
+  request no longer blocks later requests.
 
 ## [1.1.4] - 2026-11-05
 
@@ -103,9 +113,10 @@ All notable changes to Baroque. The format follows
   the button's clicks do.
 - ipc for looks, shapes, places, corners, the frame and status.
 
-[1.1.4]: https://github.com/qempexe/omarchy-baroque/compare/v1.1.3...v1.1.4
-[1.1.5]: https://github.com/qempexe/omarchy-baroque/compare/v1.1.4...v1.1.5
+[1.1.7]: https://github.com/qempexe/omarchy-baroque/compare/v1.1.6...v1.1.7
 [1.1.6]: https://github.com/qempexe/omarchy-baroque/compare/v1.1.5...v1.1.6
+[1.1.5]: https://github.com/qempexe/omarchy-baroque/compare/v1.1.4...v1.1.5
+[1.1.4]: https://github.com/qempexe/omarchy-baroque/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/qempexe/omarchy-baroque/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/qempexe/omarchy-baroque/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/qempexe/omarchy-baroque/compare/v1.1.0...v1.1.1
