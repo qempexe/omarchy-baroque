@@ -30,7 +30,7 @@ those from other plugins.
 - **Float off the edge**: a gap between the screen edge and the whole bar, on every shape.
 - **Colors** from your theme, its palette, the window border's gradient, your own, or none, with group colors and readable text.
 - **Shadows, hover and open-panel marks, dividers, motion**, rounded screen corners and a screen frame.
-- **Every widget keeps working**, because the stock bar stays in place; on Omarchy 4.5 and on earlier versions.
+- **Every widget keeps working**, because the stock bar stays in place; on Omarchy 4.6, 4.5 and earlier versions.
 - **Settings in the house style**: a bar panel or its own window, a search box over every tab, and an About tab.
 ### Presets
 
@@ -326,6 +326,10 @@ first, middle or last color. **Reset all** does not touch saved looks.
   along its edge. Baroque leaves that window alone: it hides the strip's background, draws
   its shapes along the same edge, moves the strip to the middle of them and widens the space
   windows keep free. Earlier versions get the window treatment described above.
+- **Omarchy 4.6.** From 4.6 the bar window is as thick as the bar again, with the same strip
+  filling it. Baroque treats the strip as on 4.5 and makes the window as thick as the shapes
+  need, so floating shapes keep their gap from the edge; switched off, the window goes back
+  to the bar's thickness.
 - **Bar updates.** Baroque finds the widgets by the stock bar's layout. If an
   Omarchy update changes that layout and the widgets can't be found, Baroque
   leaves the bar untouched and says so in the settings. The result is simply the
@@ -343,8 +347,8 @@ first, middle or last color. **Reset all** does not touch saved looks.
   Baroque off restores the theme color.
 - **Theme palette** comes from the current theme's `colors.toml` (color1 to
   color6 and their bright variants). Themes without one fall back to the accent.
-- The only command Baroque runs is `omarchy-shell shell toggleBarTransparency`,
-  when that button is pressed. It makes no network requests.
+- The only command Baroque runs is `omarchy-bar background opaque`, when that button is
+  pressed. It makes no network requests.
 
 ## Contributing
 
