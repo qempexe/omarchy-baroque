@@ -333,7 +333,8 @@ Item {
         } catch (e) { }
     }
 
-    // the stock bar's own "transparent" switch: turned off through its ipc
+    // the stock bar's background set to opaque. Its own toggle steps through clear, glassy
+    // and opaque, so from clear it would only reach glassy
     function stockOpaque() {
         if (root.stockTransparent && !opaqueProc.running) {
             opaqueProc.running = true
@@ -342,7 +343,7 @@ Item {
     }
     Process {
         id: opaqueProc
-        command: ["setsid", "sh", "-c", 'trap \'trap "" TERM; kill -TERM -- -$$; sleep 1; kill -KILL -- -$$\' TERM; "$@" & wait $!', "sh", "omarchy-shell", "shell", "toggleBarTransparency"]
+        command: ["setsid", "sh", "-c", 'trap \'trap "" TERM; kill -TERM -- -$$; sleep 1; kill -KILL -- -$$\' TERM; "$@" & wait $!', "sh", "omarchy-bar", "background", "opaque"]
         onExited: opaqueTimer.stop()
     }
     Timer {
